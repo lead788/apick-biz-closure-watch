@@ -1,0 +1,72 @@
+{
+  "id": "apick-biz-closure-watch",
+  "bin": "biz-closure-watch",
+  "title": "거래처 폐업·휴업 변동 감시",
+  "description": "거래처 사업자번호를 정기적으로 조회해 지난 실행 대비 상태가 바뀐 거래처만 알려 줍니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "사업자번호",
+    "alias": [
+      "사업자등록번호"
+    ],
+    "normalize": "bizno10"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/biz_detail",
+      "params": {
+        "biz_no": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "상호",
+      "path": [
+        "회사명"
+      ]
+    },
+    {
+      "name": "상태",
+      "path": [
+        "사업자상태"
+      ]
+    },
+    {
+      "name": "과세유형",
+      "path": [
+        "과세유형"
+      ]
+    },
+    {
+      "name": "폐업일",
+      "path": [
+        "폐업일"
+      ],
+      "fmt": "date"
+    }
+  ],
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "상태"
+    },
+    {
+      "type": "changed",
+      "title": "변동 건수"
+    }
+  ],
+  "watch": {
+    "key": [
+      "입력값"
+    ],
+    "fields": [
+      "상태",
+      "과세유형",
+      "폐업일"
+    ]
+  }
+}
